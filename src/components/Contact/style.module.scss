@@ -1,0 +1,63 @@
+@import '../../styles/variables.scss';
+
+.contact {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  
+  h2 {
+    font-size: 2.5rem;
+  }
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 200px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+
+  :global(.dark) & {
+    background-color: $secondary-dark-gray;
+  }
+  
+  :global(.light) & {
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+
+  &:hover {
+    transform: translateY(-5px) scale(1.03);
+    border-color: rgba($primary-purple-neon, 0.5);
+    box-shadow: 0 10px 25px rgba($primary-purple-neon, 0.15);
+
+    .icon {
+      color: $primary-purple-neon;
+      filter: drop-shadow(0 0 5px rgba($primary-purple-neon, 0.5));
+    }
+  }
+}
+
+.icon {
+  font-size: 2rem;
+  color: $primary-purple;
+  transition: all 0.3s ease;
+}

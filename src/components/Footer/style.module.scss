@@ -1,0 +1,17 @@
+@import '../../styles/variables.scss';
+
+.footer {
+  padding: 2rem 0;
+  text-align: center;
+  border-top: 1px solid rgba(128, 128, 128, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.8;
+
+  :global(.dark) & {
+    background-color: $bg-color-dark;
+  }
+  
+  :global(.light) & {
+    background-color: $bg-color-light;
+  }
+}

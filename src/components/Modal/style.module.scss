@@ -1,0 +1,101 @@
+@import '../../styles/variables.scss';
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  position: relative;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  :global(.dark) & {
+    background-color: $secondary-dark-gray;
+    border: 1px solid rgba($primary-purple-neon, 0.2);
+  }
+  
+  :global(.light) & {
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  
+  h3 {
+    font-size: 1.5rem;
+    color: $primary-purple-neon;
+  }
+}
+
+.closeBtn {
+  font-size: 1.5rem;
+  color: inherit;
+  transition: transform 0.3s ease, color 0.3s ease;
+  
+  &:hover {
+    color: $primary-purple-neon;
+    transform: scale(1.1) rotate(90deg);
+  }
+}
+
+.content {
+  p {
+    line-height: 1.8;
+    opacity: 0.9;
+  }
+}
+
+/* Animations */
+.fadeIn {
+  animation: fadein 0.3s ease forwards;
+}
+
+.fadeOut {
+  animation: fadeout 0.3s ease forwards;
+}
+
+.slideUp {
+  animation: slideup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.slideDown {
+  animation: slidedown 0.3s ease forwards;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeout {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes slideup {
+  from { transform: translateY(50px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes slidedown {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(50px) scale(0.9); opacity: 0; }
+}

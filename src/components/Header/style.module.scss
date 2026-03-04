@@ -1,0 +1,215 @@
+@import '../../styles/variables.scss';
+
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 1.5rem 0;
+  background-color: transparent;
+  transition: all 0.4s ease;
+
+  &.scrolled {
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    
+    :global(.dark) & {
+      background-color: rgba($secondary-black, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    :global(.light) & {
+      background-color: rgba($bg-color-light, 0.85);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary-purple-neon;
+  z-index: 1001; // Keep above mobile menu
+  a {
+    transition: color 0.3s ease;
+  }
+  a:hover {
+    text-shadow: 0 0 8px rgba($primary-purple-neon, 0.5);
+  }
+}
+
+.navContent {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  @media (max-width: 992px) {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0);
+    
+    :global(.dark) & {
+      background-color: rgba($secondary-dark-gray, 0.98);
+      backdrop-filter: blur(15px);
+    }
+    :global(.light) & {
+      background-color: rgba($secondary-light-gray, 0.98);
+      backdrop-filter: blur(15px);
+    }
+
+    &.navOpen {
+      right: 0;
+
+      // Staggered animation triggers
+      .navItem, .controls, .socials, .contactBtn {
+        opacity: 0;
+        animation: slideInR 0.4s forwards;
+        animation-delay: calc(0.1s * var(--i) + 0.2s);
+      }
+    }
+  }
+}
+
+@keyframes slideInR {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.navList {
+  display: flex;
+  gap: 1.5rem;
+  
+  @media (max-width: 992px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
+.navItem {
+  a {
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+    color: inherit;
+    transition: color 0.3s ease;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: $primary-purple-neon;
+      transition: width 0.3s ease;
+    }
+
+    &:hover::after {
+      width: 100%;
+    }
+    
+    &:hover {
+      color: $primary-purple-neon;
+    }
+  }
+
+  &.active a {
+    color: $primary-purple-neon;
+    
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.iconBtn, .langBtn {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transition: color 0.3s, transform 0.3s;
+  
+  &:hover {
+    color: $primary-purple-neon;
+    transform: scale(1.1);
+  }
+}
+
+.langBtn {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.25rem;
+
+  &.mobileOnly {
+    @media (min-width: 993px) {
+      display: none;
+    }
+  }
+  
+  a {
+    transition: color 0.3s, transform 0.3s;
+    &:hover {
+      color: $primary-purple-neon;
+      transform: translateY(-2px) scale(1.1);
+      filter: drop-shadow(0 0 5px rgba($primary-purple-neon, 0.5));
+    }
+  }
+}
+
+.contactBtn {
+  @media (max-width: 992px) {
+    margin-top: 1rem;
+  }
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.mobileToggle {
+  display: none;
+  font-size: 1.5rem;
+  color: inherit;
+  z-index: 1001; // Keep above mobile menu
+  transition: transform 0.3s ease;
+
+  &:hover {
+    color: $primary-purple-neon;
+  }
+
+  @media (max-width: 992px) {
+    display: block;
+  }
+}

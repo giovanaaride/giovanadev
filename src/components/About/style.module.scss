@@ -1,0 +1,114 @@
+@import '../../styles/variables.scss';
+
+.about {
+  padding: 6rem 0;
+  
+  :global(.dark) & {
+    background-color: $secondary-dark-gray;
+  }
+  :global(.light) & {
+    background-color: #fff;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.headerRow {
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0;
+  }
+}
+
+.contentRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: flex-start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.leftCol {
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+}
+
+.rightCol {
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.modalTrigger {
+  margin-bottom: 3rem;
+  font-size: 0.95rem;
+  display: block;
+  width: auto;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 1.5rem;
+}
+
+.techCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  :global(.dark) & {
+    background-color: $secondary-black;
+  }
+  
+  :global(.light) & {
+    background-color: $bg-color-light;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  &:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 5px 15px rgba($primary-purple-neon, 0.15);
+    
+    .icon {
+      filter: drop-shadow(0 0 8px rgba($primary-purple-neon, 0.4));
+    }
+  }
+}
+
+.icon {
+  font-size: 2.5rem;
+  transition: filter 0.3s ease;
+}
+
+.name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nextIcon {
+  :global(.dark) & {
+    color: #fff;
+  }
+  :global(.light) & {
+    color: #000;
+  }
+}
